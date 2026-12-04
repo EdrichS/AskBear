@@ -1,7 +1,7 @@
 """Step 4: scoring. Each run is judged against the labeled answers, then two runs are compared.
 
     .venv/bin/python score.py --check
-    .venv/bin/python score.py --qrels qrels.provisional.txt runs/bm25.jsonl runs/rerank.jsonl
+    .venv/bin/python score.py --qrels qrels.txt runs/bm25.jsonl runs/rerank.jsonl
 
 The labels are read in the TREC qrels shape, one line per question and passage:
 

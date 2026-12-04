@@ -1,6 +1,6 @@
 """Step 6: the second model's inputs. One row per question and candidate passage.
 
-    .venv/bin/python features.py --qrels qrels.provisional.txt
+    .venv/bin/python features.py --qrels qrels.txt
 
 Reads runs/rerank.jsonl (written by rerank.py: each candidate with its BM25 and cross-encoder score)
 and the corpus, and writes runs/features.tsv. The columns after qid and id:

@@ -16,9 +16,10 @@ uv venv --python 3.12
 uv pip install -r requirements.txt
 .venv/bin/python make_candidates.py
 .venv/bin/python rerank.py
+.venv/bin/python match_links.py
 .venv/bin/python score.py --check
-.venv/bin/python score.py --qrels qrels.provisional.txt runs/bm25.jsonl runs/rerank.jsonl
-.venv/bin/python features.py --qrels qrels.provisional.txt
+.venv/bin/python score.py --qrels qrels.txt runs/bm25.jsonl runs/rerank.jsonl
+.venv/bin/python features.py --qrels qrels.txt
 .venv/bin/python ask.py "What are the prerequisites for CSCI 335?"
 ```
 
@@ -34,8 +35,10 @@ uv pip install -r requirements.txt
   label. It is the table the second model (option B below) will be trained on.
 - `ask.py`: the demo call. A question in, the 3 best passages out, each with its link and the lines
   that match the question. With no question it keeps asking, so the index and model load once.
-- `qrels.provisional.txt`: provisional labels (see "What is missing"), one line per question and
-  passage in the TREC qrels shape.
+- `test_questions_sections.csv`: the labels as gathered: one row per question and answering section
+  (address, section heading, grade 2 or 1, expected answer).
+- `match_links.py`: turns each row of that table into passages of the corpus and writes `qrels.txt`,
+  one line per question and passage in the TREC qrels shape. It lists the rows that match nothing.
 - `bm25_demo.py`: the scraper README's BM25 example, kept as a check that the setup works.
 
 ## What the reranker does
@@ -79,11 +82,12 @@ retrieve cannot be ranked first.
   catalog passages, each linked to the passages that answer it, with a held-out test set. A teammate
   gathered 20 real questions (Dec 1), in five groups: degree and major requirements, courses and
   prerequisites, academic policies, transfer credits and registration, graduation and special
-  programs. Since Dec 2 each has links to the
-  pages that answer it, with section names. The links are whole pages, so the labels in
-  `qrels.provisional.txt` are those section names read by hand into passage ids (72 passages, every
-  grade 1). They are not confirmed yet: issue #1 asks for a table with one row per question and
-  answering section, with a grade. Numbers from the provisional labels are a first look only.
+  programs. Since Dec 3 they are labeled:
+  `test_questions_sections.csv` has one row per question and answering section, with a grade (issue
+  #1). `match_links.py` matches 69 of its 71 rows to passages (108 labels; one row names a heading
+  the scraped page does not have, one row marks a question part with no answer on the site). Still
+  missing: the generated questions for training, and a held-out split. Twenty questions are enough
+  to measure, not to train.
 - **The requirements document.** The professor said it would go on Canvas; it was not there on Dec 1.
 
 ## Proposed interface (to agree with the search engine's owner)
