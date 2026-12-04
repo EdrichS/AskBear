@@ -1,0 +1,72 @@
+qid,url,section,grade,answer / note
+q01,https://catalog.nyit.edu/engineering/computer_science/curriculum,Major Requirements,2,"CS core: CSCI 125, 135, 155, 185, 235, 260 + four 300/400-level CSCI/ITEC + math"
+q01,https://catalog.nyit.edu/engineering/computer_science/curriculum,General Education,1,Part of the B.S. requirements
+q01,https://catalog.nyit.edu/engineering/computer_science/curriculum,Concentration Options,1,"Choose one: AI, Big Data Management and Analytics, Network Security, General Option"
+q01,https://catalog.nyit.edu/semester-map/computer_science_bs,,1,"Year-by-year course sequence; whole page, no section headings for the content"
+q02,https://catalog.nyit.edu/engineering/computer_science/curriculum,Major Requirements,2,122-124 credits (Computer Science B.S.)
+q02,https://catalog.nyit.edu/semester-map/computer_science_bs,TOTAL CREDITS: 122–124,2,122-124 credits
+q02,https://www.nyit.edu/academics/degrees/computer-science-bs/,Program Snapshot,1,Shows '122 – 124 Credits'; heading not verified
+q03,https://www.nyit.edu/academics/academic-success/general-education/,General Education at New York Tech,2,"Four parts: Foundation Courses, Interdisciplinary Seminars, 1 math + 2 science, Speech Intensive and Experiential Education; applies from Fall 2023"
+q03,https://www.nyit.edu/academics/academic-success/general-education/,Foundation Courses,1,
+q03,https://www.nyit.edu/academics/academic-success/general-education/,Interdisciplinary Seminars,1,
+q03,https://www.nyit.edu/academics/academic-success/general-education/,Mathematics and Additional Science Courses,1,
+q03,https://www.nyit.edu/academics/academic-success/general-education/,Speech Intensive and Experiential Education,1,
+q04,https://catalog.nyit.edu/policies_and_rules/academic_policies,Declaring a Minor (Undergraduate Students),2,"Yes; 15-21 credits, up to two minors, 6 credits in residence beyond major"
+q04,https://www.nyit.edu/academics/academic-success/advising/degree-pathways/minors/,Some Rules,2,
+q04,https://www.nyit.edu/academics/academic-success/advising/degree-pathways/minors/,Declaring A Minor Is Easy,2,"Application to Declare a Minor, advisor sign-off, registrar"
+q04,https://files.nyit.edu/files/registrar/REGISTRAR_Forms_ApplicationToDeclareUGMinor.pdf,page 1,1,Application form with the rules
+q05,https://catalog.nyit.edu/engineering/data_science_ms,Program Overview,2,30 credits: 15 required data science + 15 electives or thesis
+q05,https://catalog.nyit.edu/engineering/data_science_ms,Admission Requirements,2,"Bachelor's, GPA 2.85+, one programming and one statistics course"
+q05,https://catalog.nyit.edu/engineering/data_science_ms/curriculum,Major Requirements,2,"DTSC 610, 615, 620, 701, 710 + thesis or project track"
+q05,https://www.nyit.edu/academics/degrees/data-science-ms/,Admission Requirements,1,"B.S. or equivalent, GPA 2.85, GRE only if below minimum or foreign degree"
+q06,https://catalog.nyit.edu/courses/?cs=CSCI&cal=UG,CSCI 335,2,CSCI 260
+q06,https://files.nyit.edu/files/advising/semester_maps_2026/ADV_DegreeMap_COECS_ComputerScienceBS_2026.pdf,page 1,1,Pre-Req: CSCI 260; page number not verified
+q07,https://catalog.nyit.edu/courses/?cs=CSCI&cal=UG,CSCI 426,2,"Information Retrieval, 3 credits"
+q08,https://catalog.nyit.edu/engineering/computer_science/curriculum,Artificial Intelligence Concentration (choose four courses from the following),2,"CSCI 353, 355, 410, 425, 460, 465, 470; CSCI 435 replaces CSCI 270"
+q08,https://catalog.nyit.edu/semester-map/computer_science_bs,,1,"AI courses (CSCI 353, 465, 435) are in a footnote table with no heading; whole page"
+q08,https://catalog.nyit.edu/courses/?cs=CSCI&cal=UG,CSCI 465,1,"Machine Learning, 3 credits"
+q09,https://catalog.nyit.edu/engineering/computer_science/curriculum,Foundations,2,"FCWR 101, FCWR 151, FCWR 304 Communication for Technical Professions"
+q09,https://www.nyit.edu/academics/academic-success/general-education/,Foundation Courses,2,Writing requirements incl. FCWR professional communication options
+q09,https://www.nyit.edu/academics/academic-success/general-education/,Speech Intensive and Experiential Education,1,Speech-intensive (SI) course
+q10,https://catalog.nyit.edu/policies_and_rules/academic_policies,GPA,2,2.0 cumulative at the end of each regular semester
+q10,https://catalog.nyit.edu/policies_and_rules/academic_policies,Academic Notice and Dismissal (Undergraduate Students),1,What happens below the minimum
+q10,https://www.nyit.edu/admissions/costs-and-aid/financial-aid/policies-and-forms/satisfactory-academic-progress/,Qualitative Standard,1,"Financial aid standard: 2.0 undergraduate, 3.0 graduate"
+q11,https://catalog.nyit.edu/policies_and_rules/academic_policies,Repeating Courses (Undergraduate Students),2,"Retake C-, D+, D, F, W, UW, PR; higher grade counts in GPA"
+q11,https://catalog.nyit.edu/policies_and_rules/academic_policies,Limitation on Repeating Courses (Undergraduate Students),2,Two repeats; more with approval
+q11,https://www.nyit.edu/students/classes-schedules-and-transcripts/manage-your-schedule/,Repeating a Course More Than Twice,1,
+q12,https://catalog.nyit.edu/policies_and_rules/academic_policies,Withdrawal from a Course,2,"Heading appears twice on the page (Registration and Enrollment, Student Status). W grade after add/drop; instructor submits form within 48 hours; none during finals"
+q12,https://catalog.nyit.edu/policies_and_rules/academic_policies,Adding and Dropping Courses,1,Add/drop window: first two weeks of fall and spring
+q12,https://www.nyit.edu/students/classes-schedules-and-transcripts/manage-your-schedule/,Withdraw from a Class and Remain Registered in Other Classes,2,"W grade, no GPA effect"
+q12,https://www.nyit.edu/students/classes-schedules-and-transcripts/manage-your-schedule/,Time Periods and Financial Liability,1,Defines add/drop and withdrawal periods; dates are on the calendar
+q12,https://www.nyit.edu/students/classes-schedules-and-transcripts/academic-calendar/,Fall 2026 (September 8 – December 23),2,Last day to withdraw from a Fall (non-cycle) class: Dec 15
+q12,https://www.nyit.edu/students/classes-schedules-and-transcripts/academic-calendar/,Spring 2027 (January 25 – May 22),2,Last day to withdraw from a Spring (non-cycle) class: May 13
+q12,https://files.nyit.edu/files/registrar/REGISTRAR_Forms_WithdrawalFromCourse.pdf,page 1,1,Withdrawal form
+q12,,,,pass/fail: no answer on the site
+q13,https://apps.nyit.edu/policies/academic_integrity_policy_us_campuses,Section 2 – Definitions,2,b. Academic Dishonesty defines plagiarism
+q13,https://apps.nyit.edu/policies/academic_integrity_policy_us_campuses,Section 4 – Academic Integrity Violations by Level,2,Four levels with sanctions
+q13,https://apps.nyit.edu/policies/academic_integrity_policy_us_campuses,Section 5 – Academic Dishonesty Review Process,1,Informal resolution or formal hearing
+q13,https://apps.nyit.edu/policies/academic_integrity_policy_us_campuses,Section 3 – Reporting Violations of Academic Integrity,1,
+q13,https://catalog.nyit.edu/policies_and_rules/academic_policies,Academic Integrity,1,Short summary: faculty report to Dean of Students; similarity review of papers
+q14,https://catalog.nyit.edu/policies_and_rules/academic_policies,Attendance,2,Expected to attend regularly; instructors set late/absence rules
+q15,https://www.nyit.edu/admissions/transfer/credits/evaluator/,Transfer Credit Policy,2,Max 70 from a two-year school; from a bachelor's: degree credits minus 30 residency (e.g. 90 of 120)
+q15,https://catalog.nyit.edu/general_information/admissions_undergraduate,Credit Evaluation for First-Year and Transfer Students,2,Max 70 from associate's or two-year school
+q15,https://www.nyit.edu/admissions/transfer/credits/,Get the Credit You Deserve,1,Course-by-course evaluation after admission; page states no credit total
+q15,https://catalog.nyit.edu/policies_and_rules/academic_policies,Courses at Another College,1,"Taking courses elsewhere while enrolled: pre-approval, C- or better"
+q16,https://catalog.nyit.edu/general_information/admissions_undergraduate,Credit Evaluation for First-Year and Transfer Students,2,"AP 3, 4 or 5; IB higher-level 4-7"
+q16,https://www.nyit.edu/admissions/transfer/credits/,College Board’s Advanced Placement (AP) Exams,2,
+q16,https://www.nyit.edu/admissions/transfer/credits/,International Baccalaureate (IB) Exams,2,
+q17,https://catalog.nyit.edu/policies_and_rules/academic_policies,Academic Load,2,18 credits per semester in good standing; 21 on Dean's/Presidential list
+q18,https://www.nyit.edu/students/classes-schedules-and-transcripts/diplomas/,Applying for Graduation,2,Apply online via Student Service HUB by the calendar deadline
+q18,https://www.nyit.edu/students/classes-schedules-and-transcripts/diplomas/,Graduation Requirements,2,"Min GPA, apply online, advisor-signed degree audit, deadlines"
+q18,https://www.nyit.edu/students/classes-schedules-and-transcripts/academic-calendar/,Fall 2026 (September 8 – December 23),1,Oct 2 deadline for December 2026
+q18,https://www.nyit.edu/students/classes-schedules-and-transcripts/academic-calendar/,Spring 2027 (January 25 – May 22),1,"Feb 19 for May 2027, Mar 26 for August 2027 (the Diplomas page says Feb 26 and Apr 2)"
+q18,https://catalog.nyit.edu/policies_and_rules/academic_policies,Requirements for Graduation,1,Under Graduation Evaluation Guidelines
+q19,https://catalog.nyit.edu/general_information/admissions_graduate/,Graduate Requirements,2,Bachelor's degree or equivalent from an accredited institution
+q19,https://catalog.nyit.edu/general_information/admissions_graduate/,U.S. Students,1,Admission procedures
+q19,https://catalog.nyit.edu/general_information/admissions_graduate/,Early Admission,1,NYIT undergrads with 3.0+ GPA can take up to 9 graduate credits
+q19,https://www.nyit.edu/academics/engineering-and-computing-sciences/student-opportunities/bs-with-accelerated-ms-options/,Qualification Requirements,2,"Combined program: junior year, 3.0 GPA; CS B.S. pairs with CS or Data Science M.S."
+q19,https://www.nyit.edu/academics/academic-success/advising/degree-pathways/dual-degree-programs/,Accelerated Master's (4+1) Programs,2,"CS B.S. pairs with CS M.S., Cybersecurity M.S., Data Science M.S.; no eligibility criteria on this page"
+q19,https://catalog.nyit.edu/engineering/data_science_ms,Admission Requirements,1,Example program: GPA 2.85+
+q20,https://www.nyit.edu/academics/academic-success/academic-recognition/,How do I get on the Dean’s List?,2,"Full-time: 12+ credits, GPA 3.5-3.69, no incompletes; Presidential List 3.7+"
+q20,https://catalog.nyit.edu/policies_and_rules/academic_policies,Dean's Honor List and Presidential Honor List (Undergraduate Students),2,Dean's List 3.5+ full-time with 12+ credits; 3.6+ part-time with 6+
+q20,https://www.nyit.edu/academics/engineering-and-computing-sciences/student-opportunities/deans-honors-program/,Admission Criteria,2,Honors Program: 3.2 GPA after second semester for current students; must keep 3.2
