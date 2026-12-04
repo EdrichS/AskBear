@@ -20,6 +20,10 @@ uv pip install -r requirements.txt
 .venv/bin/python score.py --check
 .venv/bin/python score.py --qrels qrels.txt runs/bm25.jsonl runs/rerank.jsonl
 .venv/bin/python features.py --qrels qrels.txt
+.venv/bin/python train.py
+.venv/bin/python train.py --tune
+.venv/bin/python score.py --qrels qrels.txt runs/rerank.jsonl runs/ltr.jsonl
+.venv/bin/python score.py --qrels qrels.txt runs/rerank.jsonl runs/ltr_tuned.jsonl
 .venv/bin/python ask.py "What are the prerequisites for CSCI 335?"
 ```
 
@@ -33,6 +37,12 @@ uv pip install -r requirements.txt
 - `features.py`: one row per question and candidate passage, written to `runs/features.tsv`: both
   scores and ranks, the passage's source, site, page type, document weight and length, and its
   label. It is the table the second model (option B below) will be trained on.
+- `train.py`: the second model (option B below). LightGBM's LambdaMART is trained on the features
+  table and tested by leaving one question out at a time: each question is ranked by a model trained
+  on the other 19. It writes `runs/ltr.jsonl`. Its settings are fixed in the file and not tuned on
+  these questions. With `--tune` the settings are chosen for each question from the other 19 only
+  (each of them left out in turn as validation data), and the rankings go to `runs/ltr_tuned.jsonl`;
+  it takes about a minute. On a Mac, LightGBM needs OpenMP (`brew install libomp`).
 - `ask.py`: the demo call. A question in, the 3 best passages out, each with its link and the lines
   that match the question. With no question it keeps asking, so the index and model load once.
 - `test_questions_sections.csv`: the labels as gathered: one row per question and answering section
@@ -118,6 +128,24 @@ labels exist. B is the part the team trains itself on NYIT data, which the repor
 original contribution, and it shows whether NYIT-specific signals (official source, page type) add
 anything on top of A. C only if time is left, and only with enough training questions: compute is no
 longer the limit, labeled data is. The order A then B was agreed on Dec 1.
+
+**B measured on Dec 3**, leaving one question out at a time (20 questions, one-sided paired t-test):
+
+| | P@3 | MRR | nDCG@10 |
+|---|---|---|---|
+| BM25 | 0.200 | 0.356 | 0.302 |
+| A (cross-encoder) | 0.167 | 0.413 | 0.334 |
+| B, fixed settings | 0.317 | 0.591 | 0.445 |
+| B, tuned settings | 0.283 | 0.607 | 0.456 |
+
+B with fixed settings against A: p = 0.035 on P@3, 0.086 on MRR, 0.026 on nDCG@10. Tuning adds nothing
+beyond chance (p = 0.33 on nDCG@10) and picks a different setting from one question to the next.
+
+Read B's gain with care. Trained on the two scores alone, without the passage features, B falls below
+A (0.100 / 0.354 / 0.265). Trained on the passage features alone, without the question, it reaches A's
+MRR (0.416). So the gain is B learning which kinds of page hold these 20 questions' answers: 10 of the
+20 have one on the catalog's Academic Policies page. Leaving one question out does not test whether
+that holds for questions written by someone else.
 
 ## Open decisions
 
