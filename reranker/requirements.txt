@@ -1,0 +1,7 @@
+rank-bm25==0.2.2
+numpy==2.5.5
+torch==2.15.0
+transformers==5.25.0
+sentence-transformers==6.3.0
+scipy==1.18.1
+lightgbm==4.7.0
