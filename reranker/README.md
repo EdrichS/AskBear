@@ -27,6 +27,24 @@ uv pip install -r requirements.txt
 .venv/bin/python ask.py "What are the prerequisites for CSCI 335?"
 ```
 
+The 30 later questions (q21 to q50), then all 50 together:
+
+```bash
+.venv/bin/python match_links.py --table test_questions_sections_new.csv --out qrels_new.txt
+.venv/bin/python make_candidates.py --questions questions_new.tsv --out runs/new_bm25.jsonl
+.venv/bin/python rerank.py --candidates runs/new_bm25.jsonl --out runs/new_rerank.jsonl
+.venv/bin/python features.py --run runs/new_rerank.jsonl --qrels qrels_new.txt --out runs/new_features.tsv
+.venv/bin/python train.py --train runs/features.tsv --test runs/new_features.tsv --out runs/new_ltr.jsonl
+.venv/bin/python score.py --qrels qrels_new.txt runs/new_rerank.jsonl runs/new_ltr.jsonl
+cat qrels.txt qrels_new.txt > runs/qrels_all.txt
+cat runs/bm25.jsonl runs/new_bm25.jsonl > runs/all_bm25.jsonl
+cat runs/rerank.jsonl runs/new_rerank.jsonl > runs/all_rerank.jsonl
+.venv/bin/python features.py --run runs/all_rerank.jsonl --qrels runs/qrels_all.txt --out runs/all_features.tsv
+.venv/bin/python train.py --features runs/all_features.tsv --out runs/all_ltr.jsonl
+.venv/bin/python score.py --qrels runs/qrels_all.txt runs/all_rerank.jsonl runs/all_ltr.jsonl
+.venv/bin/python curve.py --features runs/all_features.tsv --qrels runs/qrels_all.txt
+```
+
 - `questions.tsv`: the test questions, one per line, with an id and a group.
 - `make_candidates.py`: BM25's top 100 passages for each question, written to `runs/bm25.jsonl`.
   It stands in for the team's search stage, which only has to write the same file.
@@ -43,12 +61,18 @@ uv pip install -r requirements.txt
   these questions. With `--tune` the settings are chosen for each question from the other 19 only
   (each of them left out in turn as validation data), and the rankings go to `runs/ltr_tuned.jsonl`;
   it takes about a minute. On a Mac, LightGBM needs OpenMP (`brew install libomp`).
+  With `--train` and `--test` it takes two features tables with different questions: one model is
+  trained on the first and ranks the questions of the second.
+- `curve.py`: the second model trained on fewer questions, drawn at random, to see how its scores grow
+  with the number of training questions.
 - `ask.py`: the demo call. A question in, the 3 best passages out, each with its link and the lines
   that match the question. With no question it keeps asking, so the index and model load once.
 - `test_questions_sections.csv`: the labels as gathered: one row per question and answering section
   (address, section heading, grade 2 or 1, expected answer).
 - `match_links.py`: turns each row of that table into passages of the corpus and writes `qrels.txt`,
   one line per question and passage in the TREC qrels shape. It lists the rows that match nothing.
+- `questions_new.tsv` and `test_questions_sections_new.csv`: 30 more questions (q21 to q50) and their
+  labels, in the same shapes. `match_links.py --table` turns the labels into `qrels_new.txt`.
 - `bm25_demo.py`: the scraper README's BM25 example, kept as a check that the setup works.
 
 ## What the reranker does
@@ -146,6 +170,46 @@ A (0.100 / 0.354 / 0.265). Trained on the passage features alone, without the qu
 MRR (0.416). So the gain is B learning which kinds of page hold these 20 questions' answers: 10 of the
 20 have one on the catalog's Academic Policies page. Leaving one question out does not test whether
 that holds for questions written by someone else.
+
+**B measured again on Dec 13, with 30 more questions.** `questions_new.tsv` adds q21 to q50: 17 outside
+advising (financial aid, tuition, housing, the library, career services, international students, health
+and accessibility, student life) and 13 new advising questions. Their labels (175 rows, 198 passages)
+were found with plain text filters over the scraped data and by reading the passages, and were fixed
+before any of the three systems ran on these questions. The first 20 were labeled separately and in
+another way, so the two sets are not strictly comparable. In both, a passage that is not in the table
+counts as wrong. B has the fixed settings throughout.
+
+| Questions | System | P@3 | MRR | nDCG@10 |
+|---|---|---|---|---|
+| New 30 | BM25 | 0.122 | 0.312 | 0.201 |
+| | A (cross-encoder) | 0.333 | 0.577 | 0.393 |
+| | B, trained on the first 20 | 0.322 | 0.611 | 0.393 |
+| First 20 | A (cross-encoder) | 0.167 | 0.413 | 0.334 |
+| | B, trained on the new 30 | 0.300 | 0.632 | 0.446 |
+| All 50 | BM25 | 0.153 | 0.330 | 0.241 |
+| | A (cross-encoder) | 0.267 | 0.512 | 0.369 |
+| | B, each question ranked by a model trained on the other 49 | 0.373 | 0.618 | 0.440 |
+
+- **A against BM25 is now beyond chance:** on all 50, p = 0.0026 on P@3, 0.0015 on MRR, 0.0003 on
+  nDCG@10. On the first 20 alone it was not (p = 0.70, 0.29, 0.25).
+- **B trained on the first 20 does not beat A on the new 30** (p = 0.59, 0.30, 0.50). This is the
+  caution above, measured. The first 20 are advising questions: 47% of their labeled candidates sit on
+  the catalog, against 24% for the new 30, where 46% sit on www.nyit.edu. What B learns from them does
+  not carry over to other topics.
+- **Trained on the new 30, B beats A on the first 20** (p = 0.0038, 0.0132, 0.0005).
+- **With all 50, leaving one question out, B beats A** (p = 0.0050, 0.0329, 0.0066).
+- **BM25's top 100 holds no labeled passage for 3 of the 50 questions** (q02, q08, q26). No reranker
+  can answer those. Recall@100 is 0.671 for all three systems.
+
+How B's scores grow with the number of training questions (`curve.py`, all 50, 10 random draws for
+each question and size). With 10 training questions or fewer B is below A; from 20 on it is above, and
+it is still rising at 49:
+
+| Training questions | 0 (A) | 5 | 10 | 20 | 30 | 40 | 49 |
+|---|---|---|---|---|---|---|---|
+| P@3 | 0.2667 | 0.1947 | 0.2567 | 0.2947 | 0.3313 | 0.3500 | 0.3733 |
+| MRR | 0.5116 | 0.3815 | 0.4701 | 0.5167 | 0.5952 | 0.6074 | 0.6185 |
+| nDCG@10 | 0.3694 | 0.2764 | 0.3327 | 0.3799 | 0.4210 | 0.4271 | 0.4396 |
 
 ## Open decisions
 

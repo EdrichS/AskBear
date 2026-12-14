@@ -2,6 +2,7 @@
 
     .venv/bin/python train.py
     .venv/bin/python train.py --tune
+    .venv/bin/python train.py --train runs/features.tsv --test runs/new_features.tsv --out runs/new_ltr.jsonl
 
 Reads runs/features.tsv (written by features.py with --qrels, so that it has labels). The model is
 LightGBM's LambdaMART: boosted trees trained to put the higher-graded passages first.
@@ -23,6 +24,9 @@ the grid below is trained on 18 of them and judged on the 19th (nDCG@10, the cou
 question's candidates), once for each of the 19. The setting with the best average is then retrained
 on all 19 and ranks the held-out question. Equal averages go to the simpler setting. The rankings go
 to runs/ltr_tuned.jsonl. The grid was also fixed before the first run.
+
+With --train and --test there are two tables with different questions: one model with the FIXED
+settings is trained on all the questions of the first and ranks each question of the second once.
 """
 import argparse
 import csv
@@ -48,12 +52,20 @@ GRID = [(leaves, min_rows, rounds)                  # simplest first; FIXED is o
         for leaves in (3, 7, 15) for min_rows in (20, 5) for rounds in (25, 50, 100, 200)]
 
 
-def load(path):
-    """The table's rows sorted by question, the feature matrix, the labels and each row's question."""
+def read_table(path):
+    """The rows of one features table, which must have labels."""
     with open(path, encoding="utf-8", newline="") as fh:
-        rows = sorted(csv.DictReader(fh, delimiter="\t"), key=lambda r: r["qid"])
+        rows = list(csv.DictReader(fh, delimiter="\t"))
     if "label" not in rows[0]:
         raise SystemExit(f"{path} has no label column: run features.py with --qrels first")
+    return rows
+
+
+def load(*paths):
+    """The rows sorted by question, the feature matrix, the labels and each row's question.
+
+    Several tables are read as one, so that a category has the same number in each of them."""
+    rows = sorted((r for path in paths for r in read_table(path)), key=lambda r: r["qid"])
     # A category becomes a whole number; an empty cell becomes "missing" (NaN, or -1 for a category).
     codes = {col: {value: n for n, value in enumerate(sorted({r[col] for r in rows} - {""}))}
              for col in CATEGORIES}
@@ -111,15 +123,28 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--features", default=str(HERE / "runs" / "features.tsv"))
     ap.add_argument("--tune", action="store_true", help="choose the settings for each question from the other 19")
+    ap.add_argument("--train", help="with --test: train one model on every question of this features table")
+    ap.add_argument("--test", help="with --train: rank the questions of this features table, none of them trained on")
     ap.add_argument("--out", help="default: runs/ltr.jsonl, or runs/ltr_tuned.jsonl with --tune")
     args = ap.parse_args()
+    if bool(args.train) != bool(args.test) or (args.train and (args.tune or not args.out)):
+        ap.error("--train and --test go together, with --out and without --tune")
 
     import lightgbm as lgb       # imported here so that load() can be used without it installed
 
-    rows, matrix, labels, qids = load(args.features)
+    rows, matrix, labels, qids = load(args.train, args.test) if args.test else load(args.features)
     questions = sorted(set(qids))
     rows_of = {q: np.flatnonzero(qids == q) for q in questions}
     print(f"{len(rows):,} rows, {len(questions)} questions, {int((labels > 0).sum())} labeled passages among them")
+
+    shared = None                 # with --train and --test: the one model that ranks every test question
+    if args.test:
+        seen = sorted({r["qid"] for r in read_table(args.train)})
+        questions = sorted({r["qid"] for r in read_table(args.test)})
+        if set(seen) & set(questions):
+            raise SystemExit(f"in both tables: {', '.join(sorted(set(seen) & set(questions)))}")
+        shared = fit(lgb, matrix, labels, rows_of, seen, *FIXED)
+        print(f"trained on {len(seen)} questions ({seen[0]} to {seen[-1]}), ranking {len(questions)} others")
 
     if args.tune:
         pairs = len(questions) * (len(questions) - 1) // 2
@@ -136,7 +161,8 @@ def main():
     with open(out_path, "w", encoding="utf-8") as out:
         for held in questions:
             leaves, min_rows, rounds = chosen[held]
-            model = fit(lgb, matrix, labels, rows_of, [q for q in questions if q != held], leaves, min_rows, rounds)
+            model = shared or fit(lgb, matrix, labels, rows_of, [q for q in questions if q != held],
+                                  leaves, min_rows, rounds)
             gain += model.feature_importance(importance_type="gain")
 
             take = rows_of[held]
