@@ -38,6 +38,11 @@ class Reranker:
 
         transformers_logging.set_verbosity_error()  # no warning for each long passage counted below
         self.model = CrossEncoder(MODEL, revision=REVISION, device=device, max_length=MAX_TOKENS)
+        # The weights are mapped straight from the model file, at an address that need not be a
+        # multiple of 4 bytes. On some Macs (seen Dec 14: M3, macOS 14.6, torch 2.15.0) matrix
+        # products on such memory return nan, and every score is nan. A copy is always aligned.
+        for p in self.model.model.parameters():
+            p.data = p.data.clone()
         self.cut = 0  # passages cut to fit, counted across calls
 
     def score(self, question, passages):

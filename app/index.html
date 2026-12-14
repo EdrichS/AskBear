@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AskBear</title>
+<style>
+  :root {
+    --navy: #002d72; --navy-2: #0b3d8c; --gold: #f2a900; --gold-ink: #7a5600;
+    --page: #f4f6fb; --card: #ffffff; --line: #d5dbea; --ink: #16233f; --muted: #56627a;
+    --good: #12714a; --good-bg: #e3f4ec; --part-bg: #fdf1d3;
+    --head: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 var(--body); }
+  a { color: var(--navy-2); }
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+  header { background: var(--navy); color: #fff; border-top: 6px solid var(--gold); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 14px 0; }
+  .brand { font: 700 26px/1 var(--head); letter-spacing: -.01em; }
+  .brand span { color: var(--gold); }
+  nav { display: flex; gap: 4px; }
+  nav button { background: none; border: 0; color: #c9d5ec; padding: 8px 14px; border-radius: 8px; font-weight: 600; }
+  nav button[aria-selected="true"] { background: var(--navy-2); color: #fff; }
+  .hero { padding: 26px 0 30px; }
+  .hero h1 { font: 700 30px/1.15 var(--head); margin: 0 0 16px; letter-spacing: -.01em; }
+  form { display: flex; gap: 10px; }
+  #q { flex: 1; min-width: 0; font: inherit; font-size: 18px; padding: 14px 16px; border-radius: 10px; border: 2px solid transparent; }
+  #q:focus { outline: none; border-color: var(--gold); }
+  .go { background: var(--gold); color: var(--navy); border: 0; border-radius: 10px; padding: 0 26px; font-weight: 700; font-size: 17px; }
+  .go:hover { filter: brightness(1.06); }
+  .examples { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: #c9d5ec; font-size: 14px; }
+  .examples button { background: var(--navy-2); color: #fff; border: 1px solid #2a56a3; border-radius: 999px; padding: 5px 12px; font-size: 14px; }
+  .examples button:hover { border-color: var(--gold); }
+
+  main.wrap { padding-top: 22px; padding-bottom: 60px; }
+  .strip { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 16px; }
+  .funnel { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+  .funnel b { color: var(--navy); font-family: var(--head); font-size: 16px; }
+  .funnel .arrow { color: var(--gold-ink); font-weight: 700; }
+  .switch { display: inline-flex; background: #e4e9f4; border-radius: 9px; padding: 3px; }
+  .switch button { border: 0; background: none; padding: 6px 12px; border-radius: 7px; color: var(--muted); font-weight: 600; font-size: 14px; }
+  .switch button[aria-pressed="true"] { background: #fff; color: var(--navy); box-shadow: 0 1px 2px rgba(0,30,80,.15); }
+  .note { color: var(--muted); font-size: 14px; margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
+  .note:empty { display: none; }
+  .spin { width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--navy); border-radius: 50%; animation: spin .8s linear infinite; flex: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px 10px; }
+  .card.top { border-left: 5px solid var(--gold); }
+  .num { font: 700 24px/1.2 var(--head); color: var(--gold-ink); }
+  .card h2 { font: 600 18px/1.3 var(--head); margin: 0; overflow-wrap: anywhere; }
+  .card h2 a { text-decoration: none; color: var(--navy); }
+  .card h2 a:hover { text-decoration: underline; }
+  .meta { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { background: #e9eef8; color: var(--navy); border-radius: 5px; padding: 1px 7px; font-weight: 600; }
+  .moved { color: var(--good); font-weight: 600; }
+  .excerpt { grid-column: 2; margin: 6px 0 0; font-size: 15px; color: #33415c; overflow-wrap: anywhere; }
+  .excerpt p { margin: 0 0 3px; }
+  mark { background: #ffe9a8; color: inherit; border-radius: 3px; padding: 0 1px; }
+  .more { display: block; margin: 16px auto 0; background: #fff; border: 1px solid var(--line); color: var(--navy); border-radius: 9px; padding: 9px 18px; font-weight: 600; }
+  .more:hover { border-color: var(--navy); }
+  .empty { background: #fff; border: 1px dashed var(--line); border-radius: 12px; padding: 28px; text-align: center; color: var(--muted); }
+  .empty strong { display: block; color: var(--ink); font: 600 18px var(--head); margin-bottom: 4px; }
+
+  h1.page { font: 700 24px var(--head); color: var(--navy); margin: 4px 0 6px; }
+  p.lead { color: var(--muted); margin: 0 0 18px; }
+  .scores { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 22px; font-size: 15px; }
+  .scores th, .scores td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--line); }
+  .scores th:first-child, .scores td:first-child { text-align: left; }
+  .scores thead th { background: var(--navy); color: #fff; font-weight: 600; }
+  .scores tr:last-child td { border-bottom: 0; }
+  .scores td.best { font-weight: 700; color: var(--navy); }
+  .tablewrap { overflow-x: auto; }
+  .filter { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+  select { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: #fff; max-width: 100%; }
+  .test { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+  .test header { all: unset; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
+  .test h2 { font: 600 17px/1.3 var(--head); margin: 0; color: var(--navy); }
+  .test h2 small { color: var(--muted); font: 600 13px var(--body); margin-right: 6px; }
+  .ask { background: none; border: 1px solid var(--line); border-radius: 7px; padding: 3px 10px; color: var(--navy); font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .col { min-width: 0; }
+  .col h3 { font: 700 12px var(--body); text-transform: uppercase; letter-spacing: .05em; color: var(--gold-ink); margin: 0 0 6px; }
+  .col ol { margin: 0; padding: 0; list-style: none; font-size: 14px; }
+  .col li { padding: 5px 8px; border-radius: 6px; margin-bottom: 4px; background: var(--page); overflow-wrap: anywhere; line-height: 1.35; }
+  .col li.g2 { background: var(--good-bg); }
+  .col li.g1 { background: var(--part-bg); }
+  .col li a { color: var(--ink); text-decoration: none; }
+  .col li a:hover { text-decoration: underline; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 4px; padding: 0 5px; margin-right: 5px; vertical-align: 1px; }
+  .g2 .badge { background: var(--good); color: #fff; }
+  .g1 .badge { background: var(--gold); color: var(--navy); }
+  .col .none { color: var(--muted); font-size: 12px; margin: 4px 0 0; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .legend .l2::before { background: var(--good); } .legend .l1::before { background: var(--gold); } .legend .l0::before { background: #dfe4ee; }
+  [hidden] { display: none !important; }
+  @media (max-width: 560px) {
+    form { flex-direction: column; } .go { padding: 12px; }
+    .hero h1 { font-size: 24px; }
+    .card { grid-template-columns: 26px minmax(0, 1fr); padding: 14px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <div class="brand">Ask<span>Bear</span></div>
+      <nav role="tablist" aria-label="Views">
+        <button role="tab" id="tab-ask" aria-selected="true" aria-controls="view-ask">Ask</button>
+        <button role="tab" id="tab-tests" aria-selected="false" aria-controls="view-tests">Test questions</button>
+      </nav>
+    </div>
+    <div class="hero" id="hero">
+      <h1>Ask a question about NYIT</h1>
+      <form id="form" role="search">
+        <input id="q" type="search" name="q" autocomplete="off" maxlength="300" autofocus
+               aria-label="Your question" placeholder="What are the prerequisites for CSCI 335?">
+        <button class="go" type="submit">Ask</button>
+      </form>
+      <div class="examples" id="examples"><span>Try:</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="view-ask" role="tabpanel" aria-labelledby="tab-ask">
+    <div class="strip" id="strip" hidden>
+      <div class="funnel" id="funnel"></div>
+      <div class="switch" id="switch" role="group" aria-label="Which ranking to show" hidden>
+        <button type="button" data-mode="rerank" aria-pressed="true">Reranked</button>
+        <button type="button" data-mode="search" aria-pressed="false">Search only</button>
+      </div>
+    </div>
+    <p class="note" id="note" aria-live="polite"></p>
+    <div id="results" aria-live="polite"></div>
+  </section>
+
+  <section id="view-tests" role="tabpanel" aria-labelledby="tab-tests" hidden>
+    <h1 class="page">Test questions</h1>
+    <p class="lead" id="tests-lead"></p>
+    <div class="tablewrap"><table class="scores" id="scores"></table></div>
+    <div class="filter">
+      <label for="group">Topic</label>
+      <select id="group"></select>
+    </div>
+    <div class="legend"><span class="l2">Answers the question</span><span class="l1">Partly answers it</span><span class="l0">Not a labeled answer</span></div>
+    <div id="tests"></div>
+  </section>
+</main>
+
+<script>
+const EXAMPLES = ["What are the prerequisites for CSCI 335?", "How do I apply for financial aid?",
+                  "What is the grade appeal policy?", "When is the library open?"];
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...kids);
+  return node;
+};
+const number = n => n.toLocaleString("en-US");
+
+let status = { reranker: "loading", passages: 0 };
+let current = { question: "", search: null, rerank: null, mode: "rerank", shown: 3, pending: false };
+let asked = 0;        // counts questions, so a late answer to an earlier question is dropped
+
+async function get(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(response.status);
+  return response.json();
+}
+
+// ---- Ask ----
+
+function card(r, mode) {
+  const link = el("a", { href: r.url, target: "_blank", rel: "noopener", textContent: r.title });
+  const meta = el("div", { className: "meta" }, el("span", { className: "tag", textContent: r.kind }),
+                  el("span", { textContent: r.site }));
+  if (mode === "rerank" && r.search_rank !== r.rank) {
+    const up = r.search_rank > r.rank;
+    meta.append(el("span", { className: up ? "moved" : "", textContent: (up ? "↑ " : "↓ ") + "search had it at " + r.search_rank }));
+  }
+  const excerpt = el("div", { className: "excerpt" });
+  for (const line of r.excerpt)
+    excerpt.append(el("p", {}, ...line.map(([text, hit]) => hit ? el("mark", { textContent: text }) : text)));
+  return el("article", { className: "card" + (r.rank <= 3 ? " top" : "") },
+            el("div", { className: "num", textContent: r.rank }), el("h2", {}, link), meta, excerpt);
+}
+
+function render() {
+  const results = $("results"), note = $("note"), s = current.search;
+  results.replaceChildren(); note.replaceChildren();
+  if (!s) { $("strip").hidden = true; return; }
+  const canRerank = status.reranker !== "unavailable" && s.results.length > 0;
+  const mode = current.mode === "rerank" && current.rerank ? "rerank" : "search";
+  $("strip").hidden = false;
+  $("switch").hidden = !canRerank;
+  for (const b of $("switch").children) b.setAttribute("aria-pressed", b.dataset.mode === current.mode);
+
+  const arrow = () => el("span", { className: "arrow", textContent: "→" });
+  const funnel = [el("span", {}, el("b", { textContent: number(s.passages) }), " passages"), arrow(),
+                  el("span", {}, el("b", { textContent: s.candidates }), " candidates in " + s.ms + " ms")];
+  if (mode === "rerank")
+    funnel.push(arrow(), el("span", {}, el("b", { textContent: "top 3" }), " reranked in " + current.rerank.seconds + " s"));
+  $("funnel").replaceChildren(...funnel);
+
+  if (!s.results.length) {
+    results.append(el("div", { className: "empty" }, el("strong", { textContent: "No passage matches that question" }),
+      "Try other words, or a course code such as CSCI 335."));
+    return;
+  }
+  if (current.mode === "rerank" && !current.rerank && canRerank) {
+    const waiting = status.reranker === "loading" ? "The reranker is still loading. " : "";
+    note.append(el("span", { className: "spin" }),
+      waiting + "Showing search results while the reranker reads the top " + s.candidates + " …");
+  } else if (status.reranker === "unavailable") {
+    note.textContent = "Search results only: the reranker is not installed on this machine.";
+  }
+  const list = (mode === "rerank" ? current.rerank : s).results;
+  for (const r of list.slice(0, current.shown)) results.append(card(r, mode));
+  if (list.length > current.shown) {
+    const more = el("button", { className: "more", type: "button", textContent: "Show " + (list.length - current.shown) + " more" });
+    more.onclick = () => { current.shown = list.length; render(); };
+    results.append(more);
+  }
+}
+
+async function ask(question, push = true) {
+  question = question.trim().replace(/\s+/g, " ");
+  $("q").value = question;
+  showTab("ask", false);
+  if (push) history.pushState(null, "", question ? "?q=" + encodeURIComponent(question) : location.pathname);
+  const mine = ++asked;
+  current = { question, search: null, rerank: null, mode: current.mode, shown: 3 };
+  if (!question) return render();
+  document.title = question + " · AskBear";
+  try {
+    current.search = await get("/api/search?q=" + encodeURIComponent(question));
+  } catch (error) {
+    $("results").replaceChildren(el("div", { className: "empty" }, el("strong", { textContent: "The AskBear server is not answering" }),
+      "Start it again with: .venv/bin/python server.py"));
+    return;
+  }
+  if (mine !== asked) return;
+  render();
+  if (!current.search.results.length) return;
+  while (status.reranker === "loading" && mine === asked) {       // the model is still loading
+    await new Promise(done => setTimeout(done, 1500));
+    status = await get("/api/status").catch(() => status);
+  }
+  if (mine !== asked || status.reranker !== "ready") return render();
+  const answer = await get("/api/rerank?q=" + encodeURIComponent(question)).catch(() => null);
+  if (mine !== asked) return;
+  if (answer && !answer.error) current.rerank = answer;
+  else status.reranker = "unavailable";
+  render();
+}
+
+// ---- Test questions ----
+
+let tests = null;
+
+function renderTests() {
+  const group = $("group").value, box = $("tests");
+  box.replaceChildren();
+  for (const q of tests.questions) {
+    if (group && q.group !== group) continue;
+    const askIt = el("button", { className: "ask", type: "button", textContent: "Ask this" });
+    askIt.onclick = () => ask(q.question);
+    const cols = el("div", { className: "cols" });
+    for (const run of tests.runs) {
+      const mine = q.runs[run.key], list = el("ol");
+      for (const p of mine.top) {
+        const item = el("li", { className: "g" + p.grade });
+        if (p.grade) item.append(el("span", { className: "badge", textContent: p.grade === 2 ? "Answer" : "Partly" }));
+        item.append(el("a", { href: p.url, target: "_blank", rel: "noopener", textContent: p.title }));
+        list.append(item);
+      }
+      const col = el("div", { className: "col" }, el("h3", { textContent: run.name }), list);
+      if (run.key === "search" && mine.found === 0)
+        col.append(el("p", { className: "none", textContent: "No labeled answer in the top 100" }));
+      cols.append(col);
+    }
+    box.append(el("article", { className: "test" },
+      el("header", {}, el("h2", {}, el("small", { textContent: q.qid }), q.question), askIt), cols));
+  }
+}
+
+async function loadTests() {
+  if (tests) return;
+  tests = await get("/api/tests");
+  if (!tests.runs.length) {
+    $("tests-lead").textContent = "No saved runs yet. Write them with search/make_candidates.py and reranker/rerank.py, then start the server again.";
+    return;
+  }
+  $("tests-lead").textContent = tests.questions.length + " labeled questions. Each column is one system's top 3; the table averages the four measures over all questions.";
+  const head = el("tr", {}, el("th", { textContent: "System" }), ...tests.measures.map(m => el("th", { textContent: m })));
+  const body = tests.runs.map(run => el("tr", {}, el("td", { textContent: run.name }), ...tests.measures.map(m => {
+    const best = Math.max(...tests.runs.map(r => r.means[m]));
+    return el("td", { className: run.means[m] === best && tests.runs.length > 1 ? "best" : "", textContent: run.means[m].toFixed(3) });
+  })));
+  $("scores").replaceChildren(el("thead", {}, head), el("tbody", {}, ...body));
+  const groups = [...new Set(tests.questions.map(q => q.group))];
+  $("group").replaceChildren(el("option", { value: "", textContent: "All topics (" + tests.questions.length + ")" }),
+    ...groups.map(g => el("option", { value: g, textContent: g })));
+  $("group").onchange = renderTests;
+  renderTests();
+}
+
+// ---- Tabs and start ----
+
+function showTab(name, load = true) {
+  for (const tab of ["ask", "tests"]) {
+    $("tab-" + tab).setAttribute("aria-selected", tab === name);
+    $("view-" + tab).hidden = tab !== name;
+  }
+  $("hero").hidden = name !== "ask";
+  if (name === "tests" && load) loadTests();
+  if (name === "tests") document.title = "Test questions · AskBear";
+}
+
+$("tab-ask").onclick = () => { history.replaceState(null, "", location.pathname + location.search); showTab("ask"); };
+$("tab-tests").onclick = () => { history.replaceState(null, "", "#tests"); showTab("tests"); };
+$("form").onsubmit = event => { event.preventDefault(); ask($("q").value); };
+$("switch").onclick = event => {
+  const mode = event.target.dataset.mode;
+  if (mode) { current.mode = mode; current.shown = 3; render(); }
+};
+for (const example of EXAMPLES) {
+  const chip = el("button", { type: "button", textContent: example });
+  chip.onclick = () => ask(example);
+  $("examples").append(chip);
+}
+addEventListener("popstate", () => ask(new URLSearchParams(location.search).get("q") || "", false));
+addEventListener("keydown", event => {
+  if (event.key === "/" && document.activeElement !== $("q")) { event.preventDefault(); showTab("ask"); $("q").focus(); }
+});
+get("/api/status").then(s => { status = s; }).finally(() => {
+  const question = new URLSearchParams(location.search).get("q");
+  if (location.hash === "#tests") showTab("tests");
+  else if (question) ask(question, false);
+});
+</script>
+</body>
+</html>
