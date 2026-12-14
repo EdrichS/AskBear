@@ -8,7 +8,7 @@ links and the lines that match.
 
 From the repository root, `python run.py` sets everything up and starts it (see the main
 `README.md`). By hand, from this folder, with the corpus unpacked and the index built
-(`search/README.md`):
+(`search/build_index.py`):
 
 ```bash
 uv venv --python 3.12

@@ -29,6 +29,6 @@ To reach it from other devices:
 |---|---|---|
 | `NYITSCRAPE/` | The scraper that collected the data | `NYITSCRAPE/Scraper_README.md` |
 | `dataset/` | The search corpus, compressed (`corpus.jsonl.gz`, 41,725 passages) | written by the scraper |
-| `search/` | The index and BM25F search: the top 100 passages for a question | `search/README.md` |
+| `search/` | The index and BM25F search: the top 100 passages for a question | `search/engine.py` |
 | `reranker/` | The cross-encoder and the second model, the 50 test questions, the scoring | `reranker/README.md` |
 | `app/` | The web app | `app/README.md` |
