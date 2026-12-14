@@ -1,0 +1,6 @@
+# The search engine
+-r ../search/requirements.txt
+# The reranker (optional: without these the app shows search results only)
+torch==2.15.0
+transformers==5.25.0
+sentence-transformers==6.3.0
