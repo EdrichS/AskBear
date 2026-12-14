@@ -14,6 +14,8 @@ How a row finds its passages, in this order:
     a document     "page 3" as the section of a PDF
     no section     every passage of the page
     a heading      the section equals one of the passage's headings (its parents included)
+    only: heading  the same, for the passages directly under that heading: its sub-sections stay out
+    id: passage    one passage of the page by its id: a part of a section that was split in several
     the title      the section equals the page's title: the passages before the first heading
     a moved copy   the section's text was kept on another page as a near-copy: that passage
     a line         the section equals a line inside a passage, or the first cell of a table row there
@@ -81,7 +83,14 @@ class Corpus:
         """(passage ids, how they were found) for one row of the table."""
         page = address(url)
         page = self.copy_of.get(page, page)
+        only = section.lower().startswith("only:")     # "only: Heading": without its sub-sections
+        section = section[5:].strip() if only else section
         want = plain(section)
+        if section.lower().startswith("id:"):
+            pid = section[3:].strip()
+            rec = self.by_id.get(pid)
+            here = rec and self.copy_of.get(a := address(rec["metadata"].get("pdf_url") or rec["url"]), a) == page
+            return ([pid], "a passage id") if here else ([], "no such passage on the page")
         if page.startswith("catalog.nyit.edu/courses") and re.fullmatch(r"[A-Z]{3,4} \d{3}[A-Z]?", section):
             level = dict(parse_qsl(urlsplit(url).query)).get("cal", "UG")
             pid = f"course-{section.replace(' ', '-')}-{level}"
@@ -94,10 +103,10 @@ class Corpus:
             return found, "a document page" if found else "the document has no such page"
         if not want:
             return [r["id"] for r in records], "the whole page"
-        found = [r["id"] for r in records
-                 if want in (plain(h) for h in r["metadata"].get("heading_path") or [])]
+        paths = ((r["id"], r["metadata"].get("heading_path") or []) for r in records)
+        found = [pid for pid, path in paths if want in (plain(h) for h in (path[-1:] if only else path))]
         if found:
-            return found, "a heading"
+            return found, "a heading, that section only" if only else "a heading"
         if want == plain(self.title.get(page, "")):
             found = [r["id"] for r in records if not r["metadata"].get("heading_path")]
             if found:

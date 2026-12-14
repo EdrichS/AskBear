@@ -1,0 +1,176 @@
+qid,url,section,grade,answer / note
+q21,https://files.nyit.edu/files/admissions/ADM_FinancialChecklist.pdf,page 1,2,You must complete the FAFSA each year
+q21,https://www.nyit.edu/students/student-service-hub/glossary/,FAFSA,2,Domestic students fill it out every year in October
+q21,https://www.nyit.edu/admissions/costs-and-aid/financial-aid/how-to-apply/,Complete And File Your FAFSA Online,1,FAFSA step of applying; one deadline per aid year
+q21,https://catalog.nyit.edu/financial_aid_undergraduate/federal_requirements_ug,Federal Application Requirements and Procedures: Undergraduate Students,1,The FAFSA opens in October each year
+q21,https://catalog.nyit.edu/financial_aid_undergraduate/federal_pell_grant,Federal Pell Grant,1,Pell Grant: submit the FAFSA annually
+q22,https://www.nyit.edu/admissions/costs-and-aid/financial-aid/scholarships-and-grants/new-york-tech/,New York Tech Scholarship Renewal Criteria,2,Undergraduates: 2.8 cumulative GPA each year
+q22,https://www.nyit.edu/admissions/costs-and-aid/financial-aid/scholarships-and-grants/graduate/,New York Tech Scholarship Renewal Criteria,2,Graduate students: 3.3 cumulative GPA
+q22,https://www.nyit.edu/admissions/costs-and-aid/financial-aid/scholarships-and-grants/new-york-tech/,only: First-Year Scholarships,1,Keep the minimum GPA your scholarship requires each semester
+q22,https://catalog.nyit.edu/financial_aid_undergraduate/first_year_student_scholarships,First-Year Student Scholarships,1,Renewed each semester if the scholarship's GPA requirement is met
+q22,https://catalog.nyit.edu/financial_aid_graduate/scholarships,Renewal Criteria,1,Graduate Scholar Award: 3.0 cumulative GPA
+q23,https://www.nyit.edu/admissions/costs-and-aid/financial-aid/work-study/,Finding a Part-Time Work-Study Job,2,"Accept the award, then find the job on Handshake (steps 1 to 4)"
+q23,https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/student-employment/student-jobs/,Applying for a Job,2,Apply for on-campus jobs on Handshake
+q23,https://catalog.nyit.edu/financial_aid_graduate/federal_college_work_study,Finding A Work-Study Position,2,"Log into Handshake, then the steps"
+q23,https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/student-employment/student-jobs/,Federal Work-Study Program,1,File the FAFSA and ask to be considered
+q23,https://www.nyit.edu/admissions/costs-and-aid/financial-aid/work-study/,About Work-Study,1,What work-study is and who is eligible
+q23,https://apps.nyit.edu/policies/student_employee_handbook,Federal Work-study (FWS),1,Student employee handbook: eligibility steps
+q24,https://catalog.nyit.edu/tuition,Full-time Undergraduate Student Tuition Only (12 to 18 credits),2,"$24,150 a term for 12 to 18 credits"
+q24,https://www.nyit.edu/admissions/costs-and-aid/tuition-and-costs/,Undergraduate Students,2,"Cost of attendance table: tuition $48,300 a year"
+q24,https://www.nyit.edu/admissions/costs-and-aid/tuition-and-costs/undergraduate/,only: Undergraduate Student Tuition 2026-2027,2,Flat rate for full-time undergraduates (12 to 18 credits)
+q24,https://catalog.nyit.edu/tuition,Mandatory College and Health Insurance Fees for Combined Baccalaureate/Doctor of Osteopathic Medicine,1,"College fee and insurance, on top of tuition"
+q25,https://www.nyit.edu/students/accounts/payments/tuition-payment-plan/,Make Easy Monthly Payments vs. A Single Lump Sum Tuition Payment,2,Monthly payments instead of one lump sum
+q25,https://www.nyit.edu/students/accounts/payments/tuition-payment-plan/,How to Enroll,2,How to enroll in the plan
+q25,https://www.nyit.edu/students/accounts/payments/information-for-parents/,Enroll In A Tuition Payment Plan,2,Students can enroll in a monthly plan
+q25,https://www.nyit.edu/students/accounts/payments/tuition-payment-plan/,Payment Plan Offerings,1,The plans offered each semester
+q25,https://www.nyit.edu/students/accounts/payments/,Acceptable Forms of Payment,1,Payment plans listed among the ways to pay
+q25,https://catalog.nyit.edu/tuition,Tuition and Fees,1,A multi-payment plan is offered; details at the Bursar
+q26,https://www.nyit.edu/student-life/long-island/housing/,Fall 2026,2,"Jericho hall: $16,700 single, $12,000 double, $10,400 triple a semester"
+q26,https://www.nyit.edu/admissions/costs-and-aid/tuition-and-costs/undergraduate/,525 Lexington Avenue (Fall 2026 / Spring 2027),2,525 Lexington rates per semester
+q26,https://www.nyit.edu/admissions/costs-and-aid/tuition-and-costs/undergraduate/,120 Jericho Turnpike (Fall 2026 / Spring 2027),2,120 Jericho Turnpike rates per semester
+q26,https://www.nyit.edu/student-life/nyc/housing/,Monthly Rates for Summer 2026,1,New York City: summer monthly rates only
+q27,https://www.nyit.edu/student-life/long-island/housing/,Dining and Meal Plans,2,"Jericho hall has a mandatory meal plan, $3,000"
+q27,https://www.nyit.edu/admissions/costs-and-aid/tuition-and-costs/undergraduate/,120 Jericho Turnpike (Fall 2026 / Spring 2027),2,Mandatory Meal Plan (per semester) at 120 Jericho Turnpike
+q27,https://www.nyit.edu/student-life/nyc/housing/,Is there a meal plan available?,2,New York City housing: no meal plan available
+q27,https://www.nyit.edu/admissions/costs-and-aid/tuition-and-costs/undergraduate/,525 Lexington Avenue (Fall 2026 / Spring 2027),1,No meal plan offered at 525 Lexington
+q27,https://www.nyit.edu/student-life/nyc/housing/,Dining and Meal Plans,1,525 Lexington has a kitchen
+q27,https://apps.nyit.edu/policies/collection/nyitcom_student_handbook,Housing at NYITCOM,1,NYITCOM handbook: meal plan required in the Long Island hall
+q28,https://libanswers.nyit.edu/faq/5663,How can I reserve a group study room in Wisser Library?,2,"Wisser Library: first come, first served; sign-up only in the last two weeks"
+q28,https://libguides.nyit.edu/c.php?g=1056713&p=8289658,Single Study Room,2,"NYC library single study room, with the reserve link"
+q28,https://libguides.nyit.edu/c.php?g=907282&p=6539569,Services,2,"Manhattan: 4 group rooms, 2 hours, reserve online up to 6 weeks ahead"
+q28,https://libguides.nyit.edu/marketing/services,Services,2,The same lines in another guide
+q28,https://libguides.nyit.edu/c.php?g=944555,9) Group Study Rooms,1,Group study rooms can be reserved
+q28,https://www.nyit.edu/library/research-and-teaching-support/,Research Support,1,Reserve group or single study rooms (a link)
+q28,https://www.nyit.edu/library/,Services,1,Library home page: Reserve a Study Room link
+q29,https://libanswers.nyit.edu/faq/371481,How do I use the library when I’m off campus?,2,Log into the databases with your school email and password
+q29,https://libanswers.nyit.edu/faq/5659,How can I search the library databases from home?,2,How can I search the library databases from home?
+q29,https://libanswers.nyit.edu/faq/5664,What username and password are needed to access the library databases from home?,2,What is needed to access the databases from home
+q29,https://libanswers.nyit.edu/faq/9703,How do I connect to the NYIT digital library from off campus?,2,How do I connect to the digital library from off campus?
+q29,https://libanswers.nyit.edu/faq/5806,My library account not working,2,Off campus: use your NYITConnect username and password
+q29,https://libguides.nyit.edu/c.php?g=1307956&p=9613397,FAQs about the NYIT Library,2,"Q2: yes, log in with your myNYIT username and password"
+q29,https://libguides.nyit.edu/c.php?g=61851&p=398310,FAQs about the NYIT Library,2,The same FAQ block in another guide
+q29,https://libguides.nyit.edu/c.php?g=61885&p=398797,FAQs about the NYIT Library,2,The same FAQ block in another guide
+q29,https://libguides.nyit.edu/c.php?g=61893&p=398335,FAQs about the NYIT Library,2,The same FAQ block in another guide
+q29,https://libguides.nyit.edu/c.php?g=61912&p=398338,FAQs about the NYIT Library,2,The same FAQ block in another guide
+q29,https://libguides.nyit.edu/c.php?g=61954&p=398369,FAQs about the NYIT Library,2,The same FAQ block in another guide
+q29,https://libanswers.nyit.edu/faq/5667,I am having trouble accessing a database online from my home. I get an error about an IP address restriction. Can you please help me?,1,You can't go straight into a database from home
+q29,https://libguides.nyit.edu/nikitopoulos,Accessing Library Databases,1,Login required for off-campus access
+q30,https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/,Handshake,2,Handshake: New York Tech's platform to apply for jobs and internships
+q30,https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/get-experience/internships/,only: Internship Certificate Program,2,See a career advisor or a workshop; find internship events in Handshake
+q30,https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/,Student Resources,1,Career office: use Handshake to search for internships
+q30,https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/get-experience/,Internships,1,Get Experience page: what an internship gives you
+q30,https://catalog.nyit.edu/student_services/career_services,Career Success and Experiential Education,1,Catalog: what the career office does
+q31,https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/,What We Offer,2,The career office hosts resume workshops and mock interviews
+q31,https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/,Handshake,1,"Handshake: book a career advisor, upload resumes"
+q31,https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/career-resources/,New York Tech Career Guide,1,Career Guide: resume writing
+q31,https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/know-your-strengths/your-career-plan/,id: page-753f753e93-s008,1,Seek feedback on your resume from career advisors
+q31,https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/student-employment/student-research-opportunity-center-sroc/,Apply for SROC Positions,1,Get your resume reviewed: appointment through Handshake
+q32,https://apps.nyit.edu/policies/collection/international_student_handbook,Abide by U.S. Federal Employment Regulations,2,You may not work off campus without authorization
+q32,https://apps.nyit.edu/policies/collection/international_student_handbook,Curricular Practical Training,2,Curricular Practical Training: authorized off-campus work
+q32,https://www.nyit.edu/admissions/international/faqs-for-international-students/,"What internship, Optional Practical Training (OPT), or Curricular Practical Training (CPT) opportunities are available for international students?",2,"FAQ: internships, OPT and other work options"
+q32,https://apps.nyit.edu/policies/collection/international_student_handbook,id: page-8b789df581-s014,1,Permission may be granted for off-campus employment; limits
+q32,https://www.nyit.edu/academics/academic-success/career-success-and-experiential-education/career-resources/international-student/internships-curricular-practical-training/,Federal Guidelines,1,CPT: federal guidelines
+q32,https://www.nyit.edu/student-life/support/international-student-support/international-student-information/,Special Considerations for Post-Completion Optional Practical Training Travel,1,Post-completion Optional Practical Training
+q33,https://www.nyit.edu/admissions/international/,English Requirements for Full Admission,2,"IELTS 6.0; TOEFL iBT 4.0 (new scale), 79 (old)"
+q33,https://catalog.nyit.edu/general_information/admissions_undergraduate,id: page-1df4e30572-s014,2,"Undergraduate minimum scores: IELTS 6.0, TOEFL 79"
+q33,https://catalog.nyit.edu/general_information/admissions_graduate,id: page-3403ec4cb0-s007,2,"Graduate minimum scores: IELTS 6.0, TOEFL 79"
+q33,https://www.nyit.edu/admissions/international/,English Proficiency Exams,1,Which English exams are accepted
+q33,https://www.nyit.edu/admissions/first-year/,Additional Requirements for International Students,1,First-year applicants: accepted exams
+q33,https://www.nyit.edu/admissions/international/student-aid/,id: page-41de655635-s000,1,"Graduate applicants: TOEFL 79, IELTS 6"
+q34,https://www.nyit.edu/student-life/counseling-and-wellness/accessibility-services/,id: page-d31ba7c910-s001,2,How to request accommodations: the steps
+q34,https://apps.nyit.edu/policies/procedures_for_students_with_disabilities,Procedures for Obtaining Exam Accommodations,2,Procedures for obtaining exam accommodations
+q34,https://apps.nyit.edu/policies/procedures_for_students_with_disabilities,Procedures for Obtaining Accommodations,2,Procedures for obtaining accommodations
+q34,https://www.nyit.edu/student-life/counseling-and-wellness/accessibility-services/,Frequently Asked Questions,1,FAQ on reasonable accommodations
+q34,https://www.nyit.edu/student-life/counseling-and-wellness/accessibility-services/,For Students,1,For students
+q34,https://apps.nyit.edu/policies/accommodation_policy_for_students_with_disabilities_us_campuses,id: page-1a3228c987-s000,1,Policy: testing modifications are a possible accommodation
+q34,https://www.nyit.edu/admissions/first-year/admitted/placement-exams/,Testing Accommodations,1,Placement exams: testing accommodations
+q35,https://www.nyit.edu/student-life/counseling-and-wellness/immunization-policy/,id: page-56ddb95c37-s000,2,"Proof of measles, mumps, rubella and a meningitis response"
+q35,https://www.nyit.edu/admissions/international/faqs-for-international-students/,What vaccinations or medical records do I need before arriving in the United States?,2,"FAQ: measles, mumps, rubella and meningitis"
+q35,https://www.nyit.edu/admissions/international/admitted/,Send Us Proof Of Immunizations,2,Admitted international students: proof of immunizations
+q35,https://catalog.nyit.edu/general_information/admissions_undergraduate,id: page-1df4e30572-s005,2,"Catalog: evidence of immunization against mumps, measles, rubella"
+q35,https://catalog.nyit.edu/general_information/admissions_graduate,id: page-3403ec4cb0-s004,2,"Catalog, graduate: the same requirement"
+q35,https://catalog.nyit.edu/general_information/admissions_graduate,id: page-3403ec4cb0-s009,2,"Catalog, graduate international: the same requirement"
+q35,https://www.nyit.edu/admissions/first-year/admitted/,Submit Immunization Documents,1,Proof of immunizations before the first day of classes
+q35,https://www.nyit.edu/admissions/transfer/admitted/,Submit Immunization Documents,1,Transfer students: the same reminder
+q35,https://www.nyit.edu/admissions/graduate/admitted/,Step 5: Get Your Immunizations,1,Graduate students: get your immunizations
+q35,https://www.nyit.edu/student-life/counseling-and-wellness/immunization-policy/,Three easy ways to obtain your immunization documents,1,How to obtain your immunization documents
+q36,https://apps.nyit.edu/policies/collection/student_handbook_us_edition,Student Clubs and Organizations,2,Find a small group with a common interest; contact the Office of Student Life
+q36,https://catalog.nyit.edu/student_services/student_life,Student Clubs and Organizations,2,The same lines in the catalog
+q36,https://www.nyit.edu/student-life/long-island/clubs-and-organizations/,id: page-d8ac724eb0-s000,1,You can also start a club; email Student Involvement
+q36,https://www.nyit.edu/student-life/nyc/clubs-and-organizations/,id: page-084e51c3ea-s000,1,New York City page: you can also start a club
+q36,https://apps.nyit.edu/policies/collection/student_handbook_vancouver,Student Clubs and Associations,1,Vancouver handbook: students may create new clubs
+q37,https://catalog.nyit.edu/tuition/add_drop_adjustment_policy,Add/Drop Periods,2,Add/drop periods and the tuition adjustment
+q37,https://catalog.nyit.edu/tuition/withdrawal_dismissal_adjustment_policy,id: page-1aa3bf5166-s000,2,Withdrawal: tuition adjustment and refund policy
+q37,https://catalog.nyit.edu/tuition/withdrawal_dismissal_adjustment_policy,id: page-1aa3bf5166-s001,2,The same policy for summer and cycle courses
+q37,https://www.nyit.edu/students/accounts/refunds/,only: From New York Institute of Technology,1,How a refund is issued
+q37,https://www.nyit.edu/students/accounts/payments/information-for-parents/,Requesting A Refund,1,Requesting a refund
+q38,https://catalog.nyit.edu/engineering/computer_science_ms,Program Overview,2,The curriculum consists of 30 credits
+q38,https://www.nyit.edu/academics/degrees/computer-science-ms/,id: page-21930743f4-s000,2,"Computer Science, M.S.: 30 Credits"
+q38,https://catalog.nyit.edu/engineering/computer_science_ms/curriculum,Major Requirements,1,The course list with credits
+q39,https://catalog.nyit.edu/engineering/mechanical_engineering/curriculum/0,Major Requirements,1,"Major requirements, Aerospace Concentration"
+q39,https://catalog.nyit.edu/engineering/mechanical_engineering/curriculum/1,Major Requirements,2,"Major requirements, second curriculum page"
+q39,https://catalog.nyit.edu/engineering/mechanical_engineering/curriculum/0,General Education,1,General education courses
+q39,https://catalog.nyit.edu/engineering/mechanical_engineering/curriculum/1,General Education,1,"General education courses, second curriculum page"
+q39,https://www.nyit.edu/academics/degrees/mechanical-engineering-bs/,What You’ll Learn,1,What you'll learn
+q40,https://catalog.nyit.edu/courses?cal=UG&cc=CSCI-260&cs=CSCI,CSCI 260,2,Prerequisites: CSCI 185
+q41,https://catalog.nyit.edu/courses?cal=UG&cc=CSCI-330&cs=CSCI,CSCI 330,2,CSCI 330: Operating Systems
+q41,https://catalog.nyit.edu/courses?cal=UG&cc=CTEC-311&cs=CTEC,CTEC 311,2,CTEC 311: Introduction to Operating Systems
+q41,https://catalog.nyit.edu/courses?cal=GR&cc=CSCI-509&cs=CSCI,CSCI 509,2,CSCI 509: Operating Systems (graduate)
+q41,https://catalog.nyit.edu/courses?cal=UG&cc=CSCI-445&cs=CSCI,CSCI 445,1,CSCI 445: Operating System Security
+q41,https://catalog.nyit.edu/courses?cal=UG&cc=ITEC-445&cs=ITEC,ITEC 445,1,ITEC 445: Operating System Security
+q41,https://catalog.nyit.edu/courses?cal=GR&cc=CSCI-620&cs=CSCI,CSCI 620,1,CSCI 620: Operating System Security (graduate)
+q42,https://catalog.nyit.edu/courses?cal=UG&cc=MATH-310&cs=MATH,MATH 310,2,MATH 310: Linear Algebra
+q43,https://apps.nyit.edu/policies/grade_appeals_policy_procedure,Grade Appeals Process,2,Grade appeals process
+q43,https://apps.nyit.edu/policies/grade_appeals_policy_procedure,Initial Challenge of Grade and Appeal,2,"Initial challenge of the grade, then the appeal"
+q43,https://apps.nyit.edu/policies/grade_appeals_policy_procedure,Submission of the Dispute to the Grade Appeals Committee,2,Submitting the dispute to the Grade Appeals Committee
+q43,https://www.nyit.edu/students/classes-schedules-and-transcripts/transcripts-and-grades/,Disputing Grades,2,Disputing grades: how to begin a grade appeal
+q43,https://apps.nyit.edu/policies/grade_appeals_policy_procedure,Grade Appeal Timeline,1,Grade appeal timeline
+q43,https://apps.nyit.edu/policies/grade_appeals_policy_procedure,Basis for Grade Changes,1,Basis for grade changes
+q43,https://apps.nyit.edu/policies/grade_appeals_procedure_in_the_school_of_health_professions_shp,id: page-3cad14929d-s000,1,School of Health Professions: its own procedure
+q44,https://www.nyit.edu/students/classes-schedules-and-transcripts/manage-your-schedule/,Leave of Absence,2,New York Tech does not offer leaves of absence
+q45,https://catalog.nyit.edu/policies_and_rules/academic_policies,Auditing Courses,2,A student may register to audit a course
+q45,https://catalog.nyit.edu/tuition,Part-time Undergraduate Student Tuition Only (less than 12 credits),1,Auditing an undergraduate course: per-credit rate
+q45,https://catalog.nyit.edu/tuition,Graduate Student Tuition Only,1,Auditing a graduate course: per-credit rate
+q46,https://www.nyit.edu/students/classes-schedules-and-transcripts/academic-calendar/,Fall 2026 (September 8 – December 23),2,April 1: registration for Fall
+q46,https://www.nyit.edu/students/classes-schedules-and-transcripts/academic-calendar/,Spring 2027 (January 25 – May 22),2,November 12: registration for Spring
+q46,https://www.nyit.edu/students/classes-schedules-and-transcripts/academic-calendar/,Summer 2027 (May 26 – August 31),2,April 1: registration for Summer sessions
+q46,https://www.nyit.edu/students/classes-schedules-and-transcripts/register/summer/,Summer Sessions,1,Registration for summer begins in March or April
+q47,https://catalog.nyit.edu/policies_and_rules/academic_policies,Academic Load,2,Full-time undergraduate study: 12 or more credits
+q47,https://www.nyit.edu/students/accounts/payments/schedule/,Fall 2026,1,Payment schedule: full-time undergraduates 12 to 18 credits
+q47,https://catalog.nyit.edu/tuition,Full-time Undergraduate Student Tuition Only (12 to 18 credits),1,Full-time tuition applies to 12 to 18 credits
+q47,https://catalog.nyit.edu/tuition,"Summer 2026 Rates, Graduate",1,Graduate full-time enrollment: nine or more credits
+q48,https://www.nyit.edu/academics/academic-success/advising/,Do you have holds on your account but aren’t sure how to resolve them?,2,The types of holds and how to resolve each
+q48,https://www.nyit.edu/students/student-service-hub/glossary/,Holds,1,Glossary: what holds are
+q48,https://www.nyit.edu/students/accounts/billing/account-balance-faq/,How do I know if I have a Hold or an outstanding item on my To Do List?,1,How to see whether you have a hold
+q48,https://www.nyit.edu/academics/academic-success/advising/,How do I know if I have a Hold or To Do List item on my account?,1,Advising: how to see a hold or To Do item
+q48,https://www.nyit.edu/students/classes-schedules-and-transcripts/register/,id: page-97fbc80de6-s002,1,Before registering: clear any holds
+q49,https://catalog.nyit.edu/policies_and_rules/academic_policies,id: page-4a1db60f8d-s041,2,3.7 summa cum laude; 3.5 magna cum laude; then cum laude
+q50,https://catalog.nyit.edu/financial_aid_undergraduate/study_abroad,id: page-e0c762801d-s000,2,Catalog: study abroad programs
+q50,https://catalog.nyit.edu/financial_aid_graduate/study_abroad_programs_graduate_students,id: page-1aba9ef6a7-s000,2,"Catalog, graduate: study abroad programs"
+q50,https://www.nyit.edu/academics/experiential-learning/jufe-summer-study-abroad/,id: page-08b6833732-s000,2,JUFE summer study abroad
+q50,https://catalog.nyit.edu/financial_aid_undergraduate,Study Abroad Programs,1,Financial aid overview: study abroad programs
+q50,https://www.nyit.edu/academics/architecture-and-design/,Study Abroad Programs,1,Architecture and Design: study abroad programs
+q50,https://www.nyit.edu/academics/experiential-learning/jufe-summer-study-abroad/,Programs,1,JUFE: the programs offered
+q50,https://catalog.nyit.edu/courses?cal=UG&cc=BUSIE-410&cs=BUSIE,id: course-BUSIE-410-UG,1,BUSIE 410: Study Abroad
+q40,https://files.nyit.edu/files/advising/semester_maps_2022/ADV_DegreeMap_COECS_ComputerScienceBS_2022.pdf,page 1,1,Degree map: prints the CSCI 260 Pre-Req line
+q40,https://files.nyit.edu/files/advising/semester_maps_2022/ADV_DegreeMap_COECS_ElectricalComputerEngineeringBS_2022.pdf,page 1,1,Degree map: prints the CSCI 260 Pre-Req line
+q40,https://files.nyit.edu/files/advising/semester_maps_2022/ADV_DegreeMap_COECS_InformationTechnologyBS_2022.pdf,page 1,1,Degree map: prints the CSCI 260 Pre-Req line
+q40,https://files.nyit.edu/files/advising/semester_maps_2023/ADV_DegreeMap_COECS_ComputerScienceBS_2023.pdf,page 1,1,Degree map: prints the CSCI 260 Pre-Req line
+q40,https://files.nyit.edu/files/advising/semester_maps_2023/ADV_DegreeMap_COECS_ElectricalComputerEngineeringBS_2023.pdf,page 1,1,Degree map: prints the CSCI 260 Pre-Req line
+q40,https://files.nyit.edu/files/advising/semester_maps_2023/ADV_DegreeMap_COECS_InformationTechnologyBS_2023.pdf,page 1,1,Degree map: prints the CSCI 260 Pre-Req line
+q40,https://files.nyit.edu/files/advising/semester_maps_2024/ADV_DegreeMap_COECS_ComputerScienceBS_2024.pdf,page 1,1,Degree map: prints the CSCI 260 Pre-Req line
+q40,https://files.nyit.edu/files/advising/semester_maps_2024/ADV_DegreeMap_COECS_ElectricalComputerEngineeringBS_2024.pdf,page 1,1,Degree map: prints the CSCI 260 Pre-Req line
+q40,https://files.nyit.edu/files/advising/semester_maps_2024/ADV_DegreeMap_COECS_InformationTechnologyBS_2024.pdf,page 1,1,Degree map: prints the CSCI 260 Pre-Req line
+q40,https://files.nyit.edu/files/advising/semester_maps_2025/ADV_DegreeMap_COECS_ComputerScienceBS_2025.pdf,page 1,1,Degree map: prints the CSCI 260 Pre-Req line
+q40,https://files.nyit.edu/files/advising/semester_maps_2025/ADV_DegreeMap_COECS_ComputerScienceBS_ArtificialIntelligence_2025.pdf,page 1,1,Degree map: prints the CSCI 260 Pre-Req line
+q40,https://files.nyit.edu/files/advising/semester_maps_2025/ADV_DegreeMap_COECS_ComputerScienceBS_BigDataMgtAnalytics_2025.pdf,page 1,1,Degree map: prints the CSCI 260 Pre-Req line
+q40,https://files.nyit.edu/files/advising/semester_maps_2025/ADV_DegreeMap_COECS_ComputerScienceBS_NetworkSecurity_2025.pdf,page 1,1,Degree map: prints the CSCI 260 Pre-Req line
+q40,https://files.nyit.edu/files/advising/semester_maps_2025/ADV_DegreeMap_COECS_ElectricalComputerEngineeringBS_2025.pdf,page 1,1,Degree map: prints the CSCI 260 Pre-Req line
+q40,https://files.nyit.edu/files/advising/semester_maps_2025/ADV_DegreeMap_COECS_InformationTechnologyBS_2025.pdf,page 1,1,Degree map: prints the CSCI 260 Pre-Req line
+q40,https://files.nyit.edu/files/advising/semester_maps_2026/ADV_DegreeMap_COAS_AppliedComputationalMathematicsDataScienceBS_2026.pdf,page 1,1,Degree map: prints the CSCI 260 Pre-Req line
+q40,https://files.nyit.edu/files/advising/semester_maps_2026/ADV_DegreeMap_COECS_ComputerScienceBS_2026.pdf,page 1,1,Degree map: prints the CSCI 260 Pre-Req line
+q40,https://files.nyit.edu/files/advising/semester_maps_2026/ADV_DegreeMap_COECS_ComputerScienceBS_ArtificialIntelligence_2026.pdf,page 1,1,Degree map: prints the CSCI 260 Pre-Req line
+q40,https://files.nyit.edu/files/advising/semester_maps_2026/ADV_DegreeMap_COECS_ComputerScienceBS_BigDataMgtAnalytics_2026.pdf,page 1,1,Degree map: prints the CSCI 260 Pre-Req line
+q40,https://files.nyit.edu/files/advising/semester_maps_2026/ADV_DegreeMap_COECS_ComputerScienceBS_NetworkSecurity_2026.pdf,page 1,1,Degree map: prints the CSCI 260 Pre-Req line
+q40,https://files.nyit.edu/files/advising/semester_maps_2026/ADV_DegreeMap_COECS_ElectricalComputerEngineeringBS_2026.pdf,page 1,1,Degree map: prints the CSCI 260 Pre-Req line
+q40,https://files.nyit.edu/files/advising/semester_maps_2026/ADV_DegreeMap_COECS_InformationTechnologyBS_2026.pdf,page 1,1,Degree map: prints the CSCI 260 Pre-Req line
